@@ -19,16 +19,16 @@ app.get("/", (req: Request, res: Response) => {
 
 app.post("/api/register", (req: Request, res: Response) => {
   //Validate Request Body
-  const result = registerSchema.safeParse(req.body);
+  const validatedReqBody = registerSchema.safeParse(req.body);
 
-  if (!result.success) {
-    return res.status(400).json(result.error.flatten());
+  if (!validatedReqBody.success) {
+    return res.status(400).json(validatedReqBody.error.flatten());
   }
 
-  const validatedRequestBody = result.data;
-
-  console.log(validatedRequestBody);
-  res.status(201).json(validatedRequestBody);
+  const user = validatedReqBody.data;
+  // Add user to Database
+  console.log(user);
+  res.status(201).json(user);
 });
 
 //--------------Server Operation----------------------------//
