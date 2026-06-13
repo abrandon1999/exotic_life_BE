@@ -2,6 +2,7 @@ import express, { type Request, type Response } from "express";
 import { z } from "zod";
 import { prisma } from "./lib/prismaClient.js";
 import { hashPassword } from "./lib/hashingPassword.js";
+import jwt from "jsonwebtoken";
 const app = express();
 
 app.use(express.json());
@@ -37,7 +38,7 @@ app.post("/api/register", async (req: Request, res: Response) => {
   //At this point, the user is not in the system
 
   const hashedPassword = await hashPassword(user.password);
-  console.log(hashedPassword);
+
   const createdUser = await prisma.user.create({
     data: {
       email: user.email,
@@ -46,7 +47,17 @@ app.post("/api/register", async (req: Request, res: Response) => {
     },
   });
 
-  res.status(201).json(createdUser);
+  //Generate User Token
+  const token = jwt.sign(
+    {
+      userId: createdUser.id,
+      name: createdUser.name,
+      email: createdUser.email,
+    },
+    process.env.JWT_SECRET as string,
+    { expiresIn: "1hr" },
+  );
+  res.status(201).json({ token });
 });
 
 //--------------Server Operation----------------------------//
