@@ -1,8 +1,9 @@
 import express, { type Request, type Response } from "express";
 import registerRouter from "./routes/register.js";
 import loginRouter from "./routes/login.js";
+import cors from "cors";
 const app = express();
-
+app.use(cors({ origin: "*" }));
 app.use(express.json());
 app.use("/api/register", registerRouter);
 app.use("/api/login", loginRouter);
