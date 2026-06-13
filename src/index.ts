@@ -1,7 +1,7 @@
 import express, { type Request, type Response } from "express";
 import { z } from "zod";
 import { prisma } from "./lib/prismaClient.js";
-
+import { hashPassword } from "./lib/hashingPassword.js";
 const app = express();
 
 app.use(express.json());
@@ -34,11 +34,19 @@ app.post("/api/register", async (req: Request, res: Response) => {
   });
   if (userFound) return res.status(400).send("User already register..."); //FIXME: security issue
 
+  //At this point, the user is not in the system
+
+  const hashedPassword = await hashPassword(user.password);
+  console.log(hashedPassword);
   const createdUser = await prisma.user.create({
-    data: user,
+    data: {
+      email: user.email,
+      name: user.name,
+      password: hashedPassword,
+    },
   });
 
-  res.status(201).json({});
+  res.status(201).json(createdUser);
 });
 
 //--------------Server Operation----------------------------//
