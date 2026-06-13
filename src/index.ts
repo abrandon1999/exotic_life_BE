@@ -1,5 +1,6 @@
 import express, { type Request, type Response } from "express";
 import { z } from "zod";
+import { prisma } from "./lib/prismaClient.js";
 
 const app = express();
 
@@ -17,7 +18,7 @@ app.get("/", (req: Request, res: Response) => {
   res.send(`<h1>Hello Express</h1>`);
 });
 
-app.post("/api/register", (req: Request, res: Response) => {
+app.post("/api/register", async (req: Request, res: Response) => {
   //Validate Request Body
   const validatedReqBody = registerSchema.safeParse(req.body);
 
@@ -26,9 +27,14 @@ app.post("/api/register", (req: Request, res: Response) => {
   }
 
   const user = validatedReqBody.data;
+
   // Add user to Database
-  console.log(user);
-  res.status(201).json(user);
+  const createdUser = await prisma.user.create({
+    data: user,
+  });
+
+  console.log(createdUser);
+  res.status(201).json(createdUser);
 });
 
 //--------------Server Operation----------------------------//
