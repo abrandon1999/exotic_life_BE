@@ -4,6 +4,7 @@ import { hashPassword } from "../lib/hashingPassword.js";
 import jwt from "jsonwebtoken";
 import { z } from "zod";
 import bodyValidate from "../middleware/bodyValidate.js";
+import asyncMiddleware from "../middleware/async.js";
 const endPoint = "/";
 
 const router = express.Router();
@@ -19,7 +20,7 @@ type RegisterBody = z.infer<typeof registerSchema>;
 router.post(
   endPoint,
   bodyValidate(registerSchema),
-  async (req: Request<{}, {}, RegisterBody>, res: Response) => {
+  asyncMiddleware(async (req: Request<{}, {}, RegisterBody>, res: Response) => {
     //At this point, the req.body is validated using middleware
     const user = req.body;
 
@@ -52,7 +53,7 @@ router.post(
       { expiresIn: "1hr" },
     );
     res.status(201).json({ token });
-  },
+  }),
 );
 
 export default router;

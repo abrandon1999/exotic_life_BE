@@ -10,8 +10,6 @@ app.get("/", (req: Request, res: Response) => {
   res.send(`<h1>Hello Express</h1>`);
 });
 
-app.post("/api/register", async (req: Request, res: Response) => {});
-
 //--------------Server Operation----------------------------//
 const port = process.env.PORT || 3000;
 const env = process.env.Node_ENV || "development";
