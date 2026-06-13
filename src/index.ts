@@ -28,13 +28,17 @@ app.post("/api/register", async (req: Request, res: Response) => {
 
   const user = validatedReqBody.data;
 
-  // Add user to Database
+  // verify user existence
+  const userFound = await prisma.user.findFirst({
+    where: { email: user.email },
+  });
+  if (userFound) return res.status(400).send("User already register..."); //FIXME: security issue
+
   const createdUser = await prisma.user.create({
     data: user,
   });
 
-  console.log(createdUser);
-  res.status(201).json(createdUser);
+  res.status(201).json({});
 });
 
 //--------------Server Operation----------------------------//
