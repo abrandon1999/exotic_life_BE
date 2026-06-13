@@ -1,7 +1,7 @@
 import express, { type Request, type Response } from "express";
 import { prisma } from "../lib/prismaClient.js";
 import { hashPassword } from "../lib/hashingPassword.js";
-import jwt from "jsonwebtoken";
+import generateToken from "../lib/generateToken.js";
 import { z } from "zod";
 import bodyValidate from "../middleware/bodyValidate.js";
 import asyncMiddleware from "../middleware/async.js";
@@ -43,14 +43,10 @@ router.post(
     });
 
     //Generate User Token
-    const token = jwt.sign(
-      {
-        userId: createdUser.id,
-        name: createdUser.name,
-        email: createdUser.email,
-      },
-      process.env.JWT_SECRET as string,
-      { expiresIn: "1hr" },
+    const token = generateToken(
+      createdUser.id,
+      createdUser.name,
+      createdUser.email,
     );
     res.status(201).json({ token });
   }),
