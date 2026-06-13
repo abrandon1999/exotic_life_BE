@@ -5,8 +5,8 @@ import generateToken from "../lib/generateToken.js";
 import { z } from "zod";
 import bodyValidate from "../middleware/bodyValidate.js";
 import asyncMiddleware from "../middleware/async.js";
-const endPoint = "/";
 
+const endPoint = "/";
 const router = express.Router();
 const registerSchema = z
   .object({
@@ -15,8 +15,8 @@ const registerSchema = z
     password: z.string().min(5).max(255),
   })
   .strict();
-
 type RegisterBody = z.infer<typeof registerSchema>;
+
 router.post(
   endPoint,
   bodyValidate(registerSchema),

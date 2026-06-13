@@ -7,7 +7,6 @@ import asyncMiddleware from "../middleware/async.js";
 import generateToken from "../lib/generateToken.js";
 
 const endPoint = "/";
-
 const router = express.Router();
 const loginSchema = z
   .object({
@@ -16,6 +15,7 @@ const loginSchema = z
   })
   .strict();
 type loginBody = z.infer<typeof loginSchema>;
+
 router.post(
   endPoint,
   bodyValidate(loginSchema),
@@ -28,9 +28,11 @@ router.post(
     });
     if (!userFound) return res.status(400).send("User is not in the system..."); //FIXME: security issue
     //At this point the user is in the system
-
     //Validate user password
-    const verifiedPassword = await verifyPassword(userFound.password, user.password);
+    const verifiedPassword = await verifyPassword(
+      userFound.password,
+      user.password,
+    );
     if (!verifiedPassword) return res.status(400).send("invalid Password"); //FIXME: security issue
     //At this point the user's password is verified
     //Generate user's Token
