@@ -38,8 +38,12 @@ router.post(
     //Generate user's Token
     const token = generateToken(userFound.id, userFound.name, userFound.email);
     res
-      .header("x-auth-token", token)
-      .header("access-control-expose-headers", "x-auth-token")
+      .cookie("x-auth-token", token, {
+        httpOnly: true,
+        secure: true,
+        sameSite: "lax",
+        maxAge: 1000 * 60 * 60,
+      })
       .status(201)
       .json({
         id: userFound.id,
