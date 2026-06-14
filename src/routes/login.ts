@@ -37,7 +37,15 @@ router.post(
     //At this point the user's password is verified
     //Generate user's Token
     const token = generateToken(userFound.id, userFound.name, userFound.email);
-    res.status(201).json({ token });
+    res
+      .header("x-auth-token", token)
+      .header("access-control-expose-headers", "x-auth-token")
+      .status(201)
+      .json({
+        id: userFound.id,
+        email: userFound.email,
+        name: userFound.name,
+      });
   }),
 );
 

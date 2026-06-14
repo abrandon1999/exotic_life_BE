@@ -48,7 +48,16 @@ router.post(
       createdUser.name,
       createdUser.email,
     );
-    res.status(201).json({ token });
+
+    res
+      .header("x-auth-token", token)
+      .header("access-control-expose-headers", "x-auth-token")
+      .status(201)
+      .json({
+        id: createdUser.id,
+        email: createdUser.email,
+        name: createdUser.name,
+      });
   }),
 );
 
