@@ -7,7 +7,7 @@ import loginRouter from "./routes/login.js";
 import uploadRouter from "./routes/upload.js";
 import cors from "cors";
 import "dotenv/config";
-
+import cookieParser from "cookie-parser";
 const app = express();
 app.use(
   cors({
@@ -16,6 +16,7 @@ app.use(
   }),
 );
 app.use(express.json());
+app.use(cookieParser());
 app.use("/api/register", registerRouter);
 app.use("/api/login", loginRouter);
 app.use("/api/upload", uploadRouter);
