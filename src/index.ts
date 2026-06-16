@@ -1,9 +1,19 @@
 import express, { type Request, type Response } from "express";
+import fs from "node:fs";
+import https from "node:https";
+import path from "node:path";
 import registerRouter from "./routes/register.js";
 import loginRouter from "./routes/login.js";
 import cors from "cors";
+import "dotenv/config";
+
 const app = express();
-app.use(cors({ origin: "*" }));
+app.use(
+  cors({
+    origin: process.env.WEB_SERVER_URL as string,
+    credentials: true,
+  }),
+);
 app.use(express.json());
 app.use("/api/register", registerRouter);
 app.use("/api/login", loginRouter);
@@ -14,7 +24,12 @@ app.get("/", (_req: Request, res: Response) => {
 //--------------Server Operation----------------------------//
 const port = process.env.PORT || 3000;
 const env = process.env.Node_ENV || "development";
-app.listen(port, () => {
+const httpsOptions = {
+  key: fs.readFileSync(path.resolve(process.cwd(), "certs/localhost-key.pem")),
+  cert: fs.readFileSync(path.resolve(process.cwd(), "certs/localhost.pem")),
+};
+
+https.createServer(httpsOptions, app).listen(port, () => {
   console.log(`Server is running in ${env} Environment`);
-  console.log(`Server is running on Port ${port}`);
+  console.log(`Server is running on https://localhost:${port}`);
 });
