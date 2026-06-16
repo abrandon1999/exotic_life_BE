@@ -4,6 +4,7 @@ import https from "node:https";
 import path from "node:path";
 import registerRouter from "./routes/register.js";
 import loginRouter from "./routes/login.js";
+import uploadRouter from "./routes/upload.js";
 import cors from "cors";
 import "dotenv/config";
 
@@ -17,6 +18,7 @@ app.use(
 app.use(express.json());
 app.use("/api/register", registerRouter);
 app.use("/api/login", loginRouter);
+app.use("/api/upload", uploadRouter);
 app.get("/", (_req: Request, res: Response) => {
   res.send(`<h1>Hello Express</h1>`);
 });
