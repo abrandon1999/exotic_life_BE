@@ -1,0 +1,68 @@
+import express, { type Request, type Response } from "express";
+import path from "node:path";
+import multer from "multer";
+import asyncMiddleware from "../middleware/async.js";
+import auth from "../middleware/auth.js";
+import dir from "../middleware/dir.js";
+import { profileSchema, type ProfileBody } from "../types/profileSchema.js";
+import bodyValidate from "../middleware/bodyValidate.js";
+const endPoint = "/";
+const router = express.Router();
+
+const profileImageStorage = multer.diskStorage({
+  destination: (req, _file, cb) => {
+    cb(null, path.resolve(process.cwd(), `uploads/${req.userId}`));
+  },
+  filename: (_req, file, cb) => {
+    cb(null, `${Date.now()}--${file.originalname}`);
+  },
+});
+
+const uploadProfileImage = multer({
+  storage: profileImageStorage,
+  limits: {
+    fileSize: 2 * 1024 * 1024,
+  },
+  fileFilter: (_req, file, cb) => {
+    if (!file.mimetype.startsWith("image/")) {
+      cb(new Error("Only image uploads are allowed"));
+      return;
+    }
+
+    cb(null, true);
+  },
+});
+
+router.put(
+  endPoint,
+  auth,
+  dir,
+  uploadProfileImage.single("image"),
+  bodyValidate(profileSchema),
+  asyncMiddleware(async (req: Request<{}, {}, ProfileBody>, res: Response) => {
+    const interests = req.body.interests;
+    console.log(req.body);
+    // const profile = {
+    //   userId: req.userId,
+    //   firstName: req.body.firstName,
+    //   lastName: req.body.lastName,
+    //   email: req.body.email,
+    //   gender: req.body.gender,
+    //   color: req.body.color,
+    //   interests,
+    //   image: req.file
+    //     ? {
+    //         filename: req.file.filename,
+    //         path: `/uploads/${req.userId}/${req.file.filename}`,
+    //         mimetype: req.file.mimetype,
+    //         size: req.file.size,
+    //       }
+    //     : null,
+    // };
+
+    res.status(200).send("ok");
+    console.log("profile Success");
+  }),
+);
+
+export default router;

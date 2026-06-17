@@ -12,7 +12,12 @@ function auth(req: Request, res: Response, next: NextFunction) {
     return res.status(401).send("Missing auth token");
   }
   //At this point, we have a token
-  const decoded = jwt.verify(token, process.env.JWT_SECRET as string);
+  let decoded: string | jwt.JwtPayload;
+  try {
+    decoded = jwt.verify(token, process.env.JWT_SECRET as string);
+  } catch {
+    return res.status(401).send("Invalid auth token");
+  }
 
   if (typeof decoded === "string" || typeof decoded.userId !== "string") {
     return res.status(401).send("Invalid auth token");
