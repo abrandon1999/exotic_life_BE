@@ -41,24 +41,23 @@ router.put(
   bodyValidate(profileSchema),
   asyncMiddleware(async (req: Request<{}, {}, ProfileBody>, res: Response) => {
     const interests = req.body.interests;
-    console.log(req.body);
-    // const profile = {
-    //   userId: req.userId,
-    //   firstName: req.body.firstName,
-    //   lastName: req.body.lastName,
-    //   email: req.body.email,
-    //   gender: req.body.gender,
-    //   color: req.body.color,
-    //   interests,
-    //   image: req.file
-    //     ? {
-    //         filename: req.file.filename,
-    //         path: `/uploads/${req.userId}/${req.file.filename}`,
-    //         mimetype: req.file.mimetype,
-    //         size: req.file.size,
-    //       }
-    //     : null,
-    // };
+
+    const profile = {
+      userId: req.userId,
+      firstName: req.body.firstName,
+      lastName: req.body.lastName,
+      gender: req.body.gender,
+      color: req.body.color,
+      interests,
+      image: req.file
+        ? {
+            filename: req.file.filename,
+            path: `/uploads/${req.userId}/${req.file.filename}`,
+            mimetype: req.file.mimetype,
+            size: req.file.size,
+          }
+        : null,
+    };
 
     res.status(200).send("ok");
     console.log("profile Success");
