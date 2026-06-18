@@ -33,7 +33,15 @@ const uploadProfileImage = multer({
     cb(null, true);
   },
 });
-
+router.get(
+  `${endPoint}:id`,
+  asyncMiddleware(async (req: Request, res: Response) => {
+    console.log(req.params);
+    const profileId = req.params.id as string;
+    console.log(profileId);
+    res.status(200).send("ok");
+  }),
+);
 router.put(
   endPoint,
   auth,
