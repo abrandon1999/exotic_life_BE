@@ -60,30 +60,46 @@ router.put(
         : null,
     };
 
-    await prisma.profile.create({
-      data: {
+    const image = profile.image
+      ? await prisma.image.create({
+          data: {
+            userId: profile.userId,
+            filename: profile.image.filename,
+            path: profile.image.path,
+            mimetype: profile.image.mimetype,
+            size: profile.image.size,
+            isProfile: true,
+          },
+        })
+      : null;
+
+    const savedProfile = await prisma.profile.upsert({
+      where: {
+        userId: profile.userId,
+      },
+      create: {
         userId: profile.userId,
         firstName: profile.firstName,
         lastName: profile.lastName,
         gender: profile.gender,
         color: profile.color,
         interests: profile.interests,
+        ...(image ? { imageId: image.id } : {}),
+      },
+      update: {
+        firstName: profile.firstName,
+        lastName: profile.lastName,
+        gender: profile.gender,
+        color: profile.color,
+        interests: profile.interests,
+        ...(image ? { imageId: image.id } : {}),
+      },
+      include: {
+        image: true,
       },
     });
-    // if (profile.image) {
-    //   const result = await prisma.image.create({
-    //     data: {
-    //       userId: profile.userId,
-    //       filename: profile.image.filename,
-    //       path: profile.image.path,
-    //       mimetype: profile.image.mimetype,
-    //       size: profile.image.size,
-    //       isProfile: true,
-    //     },
-    //   });
-    //  console.log(result);
-    //}
-    res.status(200).send("ok");
+
+    res.status(200).json(savedProfile);
     console.log("profile Success");
   }),
 );

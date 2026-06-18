@@ -203,6 +203,7 @@ export type ProfileWhereInput = {
   userId?: Prisma.StringFilter<"Profile"> | string
   imageId?: Prisma.StringNullableFilter<"Profile"> | string | null
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
+  image?: Prisma.XOR<Prisma.ImageNullableScalarRelationFilter, Prisma.ImageWhereInput> | null
 }
 
 export type ProfileOrderByWithRelationInput = {
@@ -215,12 +216,14 @@ export type ProfileOrderByWithRelationInput = {
   userId?: Prisma.SortOrder
   imageId?: Prisma.SortOrderInput | Prisma.SortOrder
   user?: Prisma.UserOrderByWithRelationInput
+  image?: Prisma.ImageOrderByWithRelationInput
   _relevance?: Prisma.ProfileOrderByRelevanceInput
 }
 
 export type ProfileWhereUniqueInput = Prisma.AtLeast<{
   id?: string
   userId?: string
+  imageId?: string
   AND?: Prisma.ProfileWhereInput | Prisma.ProfileWhereInput[]
   OR?: Prisma.ProfileWhereInput[]
   NOT?: Prisma.ProfileWhereInput | Prisma.ProfileWhereInput[]
@@ -229,9 +232,9 @@ export type ProfileWhereUniqueInput = Prisma.AtLeast<{
   gender?: Prisma.StringNullableFilter<"Profile"> | string | null
   color?: Prisma.StringNullableFilter<"Profile"> | string | null
   interests?: Prisma.JsonNullableFilter<"Profile">
-  imageId?: Prisma.StringNullableFilter<"Profile"> | string | null
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
-}, "id" | "userId">
+  image?: Prisma.XOR<Prisma.ImageNullableScalarRelationFilter, Prisma.ImageWhereInput> | null
+}, "id" | "userId" | "imageId">
 
 export type ProfileOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -268,8 +271,8 @@ export type ProfileCreateInput = {
   gender?: string | null
   color?: string | null
   interests?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  imageId?: string | null
   user: Prisma.UserCreateNestedOneWithoutProfileInput
+  image?: Prisma.ImageCreateNestedOneWithoutProfileInput
 }
 
 export type ProfileUncheckedCreateInput = {
@@ -290,8 +293,8 @@ export type ProfileUpdateInput = {
   gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   interests?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  imageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   user?: Prisma.UserUpdateOneRequiredWithoutProfileNestedInput
+  image?: Prisma.ImageUpdateOneWithoutProfileNestedInput
 }
 
 export type ProfileUncheckedUpdateInput = {
@@ -323,7 +326,6 @@ export type ProfileUpdateManyMutationInput = {
   gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   interests?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  imageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type ProfileUncheckedUpdateManyInput = {
@@ -415,6 +417,38 @@ export type NullableStringFieldUpdateOperationsInput = {
   set?: string | null
 }
 
+export type ProfileCreateNestedOneWithoutImageInput = {
+  create?: Prisma.XOR<Prisma.ProfileCreateWithoutImageInput, Prisma.ProfileUncheckedCreateWithoutImageInput>
+  connectOrCreate?: Prisma.ProfileCreateOrConnectWithoutImageInput
+  connect?: Prisma.ProfileWhereUniqueInput
+}
+
+export type ProfileUncheckedCreateNestedOneWithoutImageInput = {
+  create?: Prisma.XOR<Prisma.ProfileCreateWithoutImageInput, Prisma.ProfileUncheckedCreateWithoutImageInput>
+  connectOrCreate?: Prisma.ProfileCreateOrConnectWithoutImageInput
+  connect?: Prisma.ProfileWhereUniqueInput
+}
+
+export type ProfileUpdateOneWithoutImageNestedInput = {
+  create?: Prisma.XOR<Prisma.ProfileCreateWithoutImageInput, Prisma.ProfileUncheckedCreateWithoutImageInput>
+  connectOrCreate?: Prisma.ProfileCreateOrConnectWithoutImageInput
+  upsert?: Prisma.ProfileUpsertWithoutImageInput
+  disconnect?: Prisma.ProfileWhereInput | boolean
+  delete?: Prisma.ProfileWhereInput | boolean
+  connect?: Prisma.ProfileWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ProfileUpdateToOneWithWhereWithoutImageInput, Prisma.ProfileUpdateWithoutImageInput>, Prisma.ProfileUncheckedUpdateWithoutImageInput>
+}
+
+export type ProfileUncheckedUpdateOneWithoutImageNestedInput = {
+  create?: Prisma.XOR<Prisma.ProfileCreateWithoutImageInput, Prisma.ProfileUncheckedCreateWithoutImageInput>
+  connectOrCreate?: Prisma.ProfileCreateOrConnectWithoutImageInput
+  upsert?: Prisma.ProfileUpsertWithoutImageInput
+  disconnect?: Prisma.ProfileWhereInput | boolean
+  delete?: Prisma.ProfileWhereInput | boolean
+  connect?: Prisma.ProfileWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ProfileUpdateToOneWithWhereWithoutImageInput, Prisma.ProfileUpdateWithoutImageInput>, Prisma.ProfileUncheckedUpdateWithoutImageInput>
+}
+
 export type ProfileCreateWithoutUserInput = {
   id?: string
   firstName?: string | null
@@ -422,7 +456,7 @@ export type ProfileCreateWithoutUserInput = {
   gender?: string | null
   color?: string | null
   interests?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  imageId?: string | null
+  image?: Prisma.ImageCreateNestedOneWithoutProfileInput
 }
 
 export type ProfileUncheckedCreateWithoutUserInput = {
@@ -458,7 +492,7 @@ export type ProfileUpdateWithoutUserInput = {
   gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   interests?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  imageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  image?: Prisma.ImageUpdateOneWithoutProfileNestedInput
 }
 
 export type ProfileUncheckedUpdateWithoutUserInput = {
@@ -469,6 +503,62 @@ export type ProfileUncheckedUpdateWithoutUserInput = {
   color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   interests?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   imageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+}
+
+export type ProfileCreateWithoutImageInput = {
+  id?: string
+  firstName?: string | null
+  lastName?: string | null
+  gender?: string | null
+  color?: string | null
+  interests?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  user: Prisma.UserCreateNestedOneWithoutProfileInput
+}
+
+export type ProfileUncheckedCreateWithoutImageInput = {
+  id?: string
+  firstName?: string | null
+  lastName?: string | null
+  gender?: string | null
+  color?: string | null
+  interests?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  userId: string
+}
+
+export type ProfileCreateOrConnectWithoutImageInput = {
+  where: Prisma.ProfileWhereUniqueInput
+  create: Prisma.XOR<Prisma.ProfileCreateWithoutImageInput, Prisma.ProfileUncheckedCreateWithoutImageInput>
+}
+
+export type ProfileUpsertWithoutImageInput = {
+  update: Prisma.XOR<Prisma.ProfileUpdateWithoutImageInput, Prisma.ProfileUncheckedUpdateWithoutImageInput>
+  create: Prisma.XOR<Prisma.ProfileCreateWithoutImageInput, Prisma.ProfileUncheckedCreateWithoutImageInput>
+  where?: Prisma.ProfileWhereInput
+}
+
+export type ProfileUpdateToOneWithWhereWithoutImageInput = {
+  where?: Prisma.ProfileWhereInput
+  data: Prisma.XOR<Prisma.ProfileUpdateWithoutImageInput, Prisma.ProfileUncheckedUpdateWithoutImageInput>
+}
+
+export type ProfileUpdateWithoutImageInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  interests?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  user?: Prisma.UserUpdateOneRequiredWithoutProfileNestedInput
+}
+
+export type ProfileUncheckedUpdateWithoutImageInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  interests?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
 
@@ -483,6 +573,7 @@ export type ProfileSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   userId?: boolean
   imageId?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  image?: boolean | Prisma.Profile$imageArgs<ExtArgs>
 }, ExtArgs["result"]["profile"]>
 
 
@@ -501,12 +592,14 @@ export type ProfileSelectScalar = {
 export type ProfileOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "firstName" | "lastName" | "gender" | "color" | "interests" | "userId" | "imageId", ExtArgs["result"]["profile"]>
 export type ProfileInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  image?: boolean | Prisma.Profile$imageArgs<ExtArgs>
 }
 
 export type $ProfilePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Profile"
   objects: {
     user: Prisma.$UserPayload<ExtArgs>
+    image: Prisma.$ImagePayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -858,6 +951,7 @@ readonly fields: ProfileFieldRefs;
 export interface Prisma__ProfileClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   user<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  image<T extends Prisma.Profile$imageArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Profile$imageArgs<ExtArgs>>): Prisma.Prisma__ImageClient<runtime.Types.Result.GetResult<Prisma.$ImagePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1240,6 +1334,25 @@ export type ProfileDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Inter
    * Limit how many Profiles to delete.
    */
   limit?: number
+}
+
+/**
+ * Profile.image
+ */
+export type Profile$imageArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Image
+   */
+  select?: Prisma.ImageSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Image
+   */
+  omit?: Prisma.ImageOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ImageInclude<ExtArgs> | null
+  where?: Prisma.ImageWhereInput
 }
 
 /**

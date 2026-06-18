@@ -232,6 +232,7 @@ export type ImageWhereInput = {
   mimetype?: Prisma.StringFilter<"Image"> | string
   size?: Prisma.IntFilter<"Image"> | number
   isProfile?: Prisma.BoolFilter<"Image"> | boolean
+  profile?: Prisma.XOR<Prisma.ProfileNullableScalarRelationFilter, Prisma.ProfileWhereInput> | null
 }
 
 export type ImageOrderByWithRelationInput = {
@@ -242,6 +243,7 @@ export type ImageOrderByWithRelationInput = {
   mimetype?: Prisma.SortOrder
   size?: Prisma.SortOrder
   isProfile?: Prisma.SortOrder
+  profile?: Prisma.ProfileOrderByWithRelationInput
   _relevance?: Prisma.ImageOrderByRelevanceInput
 }
 
@@ -256,6 +258,7 @@ export type ImageWhereUniqueInput = Prisma.AtLeast<{
   mimetype?: Prisma.StringFilter<"Image"> | string
   size?: Prisma.IntFilter<"Image"> | number
   isProfile?: Prisma.BoolFilter<"Image"> | boolean
+  profile?: Prisma.XOR<Prisma.ProfileNullableScalarRelationFilter, Prisma.ProfileWhereInput> | null
 }, "id">
 
 export type ImageOrderByWithAggregationInput = {
@@ -294,6 +297,7 @@ export type ImageCreateInput = {
   mimetype: string
   size: number
   isProfile?: boolean
+  profile?: Prisma.ProfileCreateNestedOneWithoutImageInput
 }
 
 export type ImageUncheckedCreateInput = {
@@ -304,6 +308,7 @@ export type ImageUncheckedCreateInput = {
   mimetype: string
   size: number
   isProfile?: boolean
+  profile?: Prisma.ProfileUncheckedCreateNestedOneWithoutImageInput
 }
 
 export type ImageUpdateInput = {
@@ -314,6 +319,7 @@ export type ImageUpdateInput = {
   mimetype?: Prisma.StringFieldUpdateOperationsInput | string
   size?: Prisma.IntFieldUpdateOperationsInput | number
   isProfile?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  profile?: Prisma.ProfileUpdateOneWithoutImageNestedInput
 }
 
 export type ImageUncheckedUpdateInput = {
@@ -324,6 +330,7 @@ export type ImageUncheckedUpdateInput = {
   mimetype?: Prisma.StringFieldUpdateOperationsInput | string
   size?: Prisma.IntFieldUpdateOperationsInput | number
   isProfile?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  profile?: Prisma.ProfileUncheckedUpdateOneWithoutImageNestedInput
 }
 
 export type ImageCreateManyInput = {
@@ -354,6 +361,11 @@ export type ImageUncheckedUpdateManyInput = {
   mimetype?: Prisma.StringFieldUpdateOperationsInput | string
   size?: Prisma.IntFieldUpdateOperationsInput | number
   isProfile?: Prisma.BoolFieldUpdateOperationsInput | boolean
+}
+
+export type ImageNullableScalarRelationFilter = {
+  is?: Prisma.ImageWhereInput | null
+  isNot?: Prisma.ImageWhereInput | null
 }
 
 export type ImageOrderByRelevanceInput = {
@@ -400,6 +412,22 @@ export type ImageSumOrderByAggregateInput = {
   size?: Prisma.SortOrder
 }
 
+export type ImageCreateNestedOneWithoutProfileInput = {
+  create?: Prisma.XOR<Prisma.ImageCreateWithoutProfileInput, Prisma.ImageUncheckedCreateWithoutProfileInput>
+  connectOrCreate?: Prisma.ImageCreateOrConnectWithoutProfileInput
+  connect?: Prisma.ImageWhereUniqueInput
+}
+
+export type ImageUpdateOneWithoutProfileNestedInput = {
+  create?: Prisma.XOR<Prisma.ImageCreateWithoutProfileInput, Prisma.ImageUncheckedCreateWithoutProfileInput>
+  connectOrCreate?: Prisma.ImageCreateOrConnectWithoutProfileInput
+  upsert?: Prisma.ImageUpsertWithoutProfileInput
+  disconnect?: Prisma.ImageWhereInput | boolean
+  delete?: Prisma.ImageWhereInput | boolean
+  connect?: Prisma.ImageWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ImageUpdateToOneWithWhereWithoutProfileInput, Prisma.ImageUpdateWithoutProfileInput>, Prisma.ImageUncheckedUpdateWithoutProfileInput>
+}
+
 export type IntFieldUpdateOperationsInput = {
   set?: number
   increment?: number
@@ -412,6 +440,62 @@ export type BoolFieldUpdateOperationsInput = {
   set?: boolean
 }
 
+export type ImageCreateWithoutProfileInput = {
+  id?: string
+  userId: string
+  filename: string
+  path: string
+  mimetype: string
+  size: number
+  isProfile?: boolean
+}
+
+export type ImageUncheckedCreateWithoutProfileInput = {
+  id?: string
+  userId: string
+  filename: string
+  path: string
+  mimetype: string
+  size: number
+  isProfile?: boolean
+}
+
+export type ImageCreateOrConnectWithoutProfileInput = {
+  where: Prisma.ImageWhereUniqueInput
+  create: Prisma.XOR<Prisma.ImageCreateWithoutProfileInput, Prisma.ImageUncheckedCreateWithoutProfileInput>
+}
+
+export type ImageUpsertWithoutProfileInput = {
+  update: Prisma.XOR<Prisma.ImageUpdateWithoutProfileInput, Prisma.ImageUncheckedUpdateWithoutProfileInput>
+  create: Prisma.XOR<Prisma.ImageCreateWithoutProfileInput, Prisma.ImageUncheckedCreateWithoutProfileInput>
+  where?: Prisma.ImageWhereInput
+}
+
+export type ImageUpdateToOneWithWhereWithoutProfileInput = {
+  where?: Prisma.ImageWhereInput
+  data: Prisma.XOR<Prisma.ImageUpdateWithoutProfileInput, Prisma.ImageUncheckedUpdateWithoutProfileInput>
+}
+
+export type ImageUpdateWithoutProfileInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  filename?: Prisma.StringFieldUpdateOperationsInput | string
+  path?: Prisma.StringFieldUpdateOperationsInput | string
+  mimetype?: Prisma.StringFieldUpdateOperationsInput | string
+  size?: Prisma.IntFieldUpdateOperationsInput | number
+  isProfile?: Prisma.BoolFieldUpdateOperationsInput | boolean
+}
+
+export type ImageUncheckedUpdateWithoutProfileInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  filename?: Prisma.StringFieldUpdateOperationsInput | string
+  path?: Prisma.StringFieldUpdateOperationsInput | string
+  mimetype?: Prisma.StringFieldUpdateOperationsInput | string
+  size?: Prisma.IntFieldUpdateOperationsInput | number
+  isProfile?: Prisma.BoolFieldUpdateOperationsInput | boolean
+}
+
 
 
 export type ImageSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -422,6 +506,7 @@ export type ImageSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   mimetype?: boolean
   size?: boolean
   isProfile?: boolean
+  profile?: boolean | Prisma.Image$profileArgs<ExtArgs>
 }, ExtArgs["result"]["image"]>
 
 
@@ -437,10 +522,15 @@ export type ImageSelectScalar = {
 }
 
 export type ImageOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "filename" | "path" | "mimetype" | "size" | "isProfile", ExtArgs["result"]["image"]>
+export type ImageInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  profile?: boolean | Prisma.Image$profileArgs<ExtArgs>
+}
 
 export type $ImagePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Image"
-  objects: {}
+  objects: {
+    profile: Prisma.$ProfilePayload<ExtArgs> | null
+  }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     userId: string
@@ -789,6 +879,7 @@ readonly fields: ImageFieldRefs;
  */
 export interface Prisma__ImageClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  profile<T extends Prisma.Image$profileArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Image$profileArgs<ExtArgs>>): Prisma.Prisma__ProfileClient<runtime.Types.Result.GetResult<Prisma.$ProfilePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -842,6 +933,10 @@ export type ImageFindUniqueArgs<ExtArgs extends runtime.Types.Extensions.Interna
    */
   omit?: Prisma.ImageOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ImageInclude<ExtArgs> | null
+  /**
    * Filter, which Image to fetch.
    */
   where: Prisma.ImageWhereUniqueInput
@@ -860,6 +955,10 @@ export type ImageFindUniqueOrThrowArgs<ExtArgs extends runtime.Types.Extensions.
    */
   omit?: Prisma.ImageOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ImageInclude<ExtArgs> | null
+  /**
    * Filter, which Image to fetch.
    */
   where: Prisma.ImageWhereUniqueInput
@@ -877,6 +976,10 @@ export type ImageFindFirstArgs<ExtArgs extends runtime.Types.Extensions.Internal
    * Omit specific fields from the Image
    */
   omit?: Prisma.ImageOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ImageInclude<ExtArgs> | null
   /**
    * Filter, which Image to fetch.
    */
@@ -926,6 +1029,10 @@ export type ImageFindFirstOrThrowArgs<ExtArgs extends runtime.Types.Extensions.I
    */
   omit?: Prisma.ImageOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ImageInclude<ExtArgs> | null
+  /**
    * Filter, which Image to fetch.
    */
   where?: Prisma.ImageWhereInput
@@ -973,6 +1080,10 @@ export type ImageFindManyArgs<ExtArgs extends runtime.Types.Extensions.InternalA
    * Omit specific fields from the Image
    */
   omit?: Prisma.ImageOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ImageInclude<ExtArgs> | null
   /**
    * Filter, which Images to fetch.
    */
@@ -1022,6 +1133,10 @@ export type ImageCreateArgs<ExtArgs extends runtime.Types.Extensions.InternalArg
    */
   omit?: Prisma.ImageOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ImageInclude<ExtArgs> | null
+  /**
    * The data needed to create a Image.
    */
   data: Prisma.XOR<Prisma.ImageCreateInput, Prisma.ImageUncheckedCreateInput>
@@ -1050,6 +1165,10 @@ export type ImageUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArg
    * Omit specific fields from the Image
    */
   omit?: Prisma.ImageOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ImageInclude<ExtArgs> | null
   /**
    * The data needed to update a Image.
    */
@@ -1091,6 +1210,10 @@ export type ImageUpsertArgs<ExtArgs extends runtime.Types.Extensions.InternalArg
    */
   omit?: Prisma.ImageOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ImageInclude<ExtArgs> | null
+  /**
    * The filter to search for the Image to update in case it exists.
    */
   where: Prisma.ImageWhereUniqueInput
@@ -1117,6 +1240,10 @@ export type ImageDeleteArgs<ExtArgs extends runtime.Types.Extensions.InternalArg
    */
   omit?: Prisma.ImageOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ImageInclude<ExtArgs> | null
+  /**
    * Filter which Image to delete.
    */
   where: Prisma.ImageWhereUniqueInput
@@ -1137,6 +1264,25 @@ export type ImageDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Interna
 }
 
 /**
+ * Image.profile
+ */
+export type Image$profileArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Profile
+   */
+  select?: Prisma.ProfileSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Profile
+   */
+  omit?: Prisma.ProfileOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ProfileInclude<ExtArgs> | null
+  where?: Prisma.ProfileWhereInput
+}
+
+/**
  * Image without action
  */
 export type ImageDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1148,4 +1294,8 @@ export type ImageDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalAr
    * Omit specific fields from the Image
    */
   omit?: Prisma.ImageOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ImageInclude<ExtArgs> | null
 }
