@@ -6,6 +6,7 @@ import auth from "../middleware/auth.js";
 import dir from "../middleware/dir.js";
 import { profileSchema, type ProfileBody } from "../types/profileSchema.js";
 import bodyValidate from "../middleware/bodyValidate.js";
+import { prisma } from "../lib/prismaClient.js";
 const endPoint = "/";
 const router = express.Router();
 
@@ -43,7 +44,7 @@ router.put(
     const interests = req.body.interests;
 
     const profile = {
-      userId: req.userId,
+      userId: req.userId || "",
       firstName: req.body.firstName,
       lastName: req.body.lastName,
       gender: req.body.gender,
@@ -59,6 +60,29 @@ router.put(
         : null,
     };
 
+    await prisma.profile.create({
+      data: {
+        userId: profile.userId,
+        firstName: profile.firstName,
+        lastName: profile.lastName,
+        gender: profile.gender,
+        color: profile.color,
+        interests: profile.interests,
+      },
+    });
+    // if (profile.image) {
+    //   const result = await prisma.image.create({
+    //     data: {
+    //       userId: profile.userId,
+    //       filename: profile.image.filename,
+    //       path: profile.image.path,
+    //       mimetype: profile.image.mimetype,
+    //       size: profile.image.size,
+    //       isProfile: true,
+    //     },
+    //   });
+    //  console.log(result);
+    //}
     res.status(200).send("ok");
     console.log("profile Success");
   }),

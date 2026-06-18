@@ -8,8 +8,31 @@ datasource db {
 }
 
 model User {
-  id       String @id @default(uuid())
-  name     String
-  email    String @unique
-  password String
+  id          String @id @default(uuid())
+  name        String
+  email       String @unique
+  password    String
+  profile     Profile?
+}
+
+model Profile {
+  id          String @id @default(uuid())
+  firstName   String?
+  lastName    String?
+  gender      String?
+  color       String?
+  interests   Json?
+  user        User @relation(fields: [userId],references: [id])
+  userId      String @unique
+  imageId     String?
+}
+
+model Image {
+  id          String @id @default(uuid())
+  userId      String
+  filename    String
+  path        String
+  mimetype    String
+  size        Int
+  isProfile   Boolean @default(false)
 }

@@ -18,12 +18,13 @@ function auth(req: Request, res: Response, next: NextFunction) {
   } catch {
     return res.status(401).send("Invalid auth token");
   }
-
   if (typeof decoded === "string" || typeof decoded.userId !== "string") {
     return res.status(401).send("Invalid auth token");
   }
+  //At this point, we have a valid token
 
   req.userId = (decoded as AuthTokenPayload).userId;
+  const result = req.userId;
   next();
 }
 export default auth;
