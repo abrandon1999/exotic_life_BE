@@ -9,6 +9,7 @@ import profileRouter from "./routes/profile.js";
 import cors from "cors";
 import "dotenv/config";
 import cookieParser from "cookie-parser";
+
 const app = express();
 app.use(
   cors({
@@ -21,6 +22,7 @@ app.use(cookieParser());
 app.use("/api/register", registerRouter);
 app.use("/api/login", loginRouter);
 app.use("/api/profile", profileRouter);
+app.use("/uploads", express.static("uploads"));
 //app.use("/api/upload", uploadRouter);
 app.get("/", (_req: Request, res: Response) => {
   res.send(`<h1>Hello Express</h1>`);
