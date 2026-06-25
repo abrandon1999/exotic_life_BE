@@ -32,3 +32,8 @@ export type Profile = Prisma.ProfileModel
  * 
  */
 export type Image = Prisma.ImageModel
+/**
+ * Model Post
+ * 
+ */
+export type Post = Prisma.PostModel

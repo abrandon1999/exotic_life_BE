@@ -13,6 +13,7 @@ model User {
   email       String @unique
   password    String
   profile     Profile?
+  posts       Post[]
 }
 
 model Profile {
@@ -31,10 +32,23 @@ model Profile {
 model Image {
   id          String @id @default(uuid())
   userId      String
+  postId      String?
   filename    String
   path        String
   mimetype    String
   size        Int
   isProfile   Boolean @default(false)
   profile     Profile?
+  post        Post? @relation(fields: [postId], references: [id])
+}
+
+model Post {
+  id          String @id @default(uuid())
+  title       String
+  description String?
+  user        User @relation(fields: [userId], references: [id])
+  userId      String
+  images      Image[]
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
 }

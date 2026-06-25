@@ -1,11 +1,22 @@
 import express, { type Request, type Response } from "express";
 import path from "node:path";
 import multer from "multer";
+import { z } from "zod";
 import auth from "../middleware/auth.js";
 import asyncMiddleware from "../middleware/async.js";
 import dir from "../middleware/dir.js";
+import bodyValidate from "../middleware/bodyValidate.js";
+import { prisma } from "../lib/prismaClient.js";
 const endPoint = "/";
 const router = express.Router();
+
+const postSchema = z
+  .object({
+    title: z.string().min(1).max(255),
+    description: z.string().max(2000).optional(),
+  })
+  .strict();
+type PostBody = z.infer<typeof postSchema>;
 
 const postImageStorage = multer.diskStorage({
   destination: (req, _file, cb) => {
@@ -31,16 +42,44 @@ const uploadPostImages = multer({
     cb(null, true);
   },
 });
-
+router.get(
+  endPoint,
+  asyncMiddleware(async (_req: Request, res: Response) => {
+    const post = await prisma.post.findMany();
+    res.status(200).json(post);
+  }),
+);
 router.post(
   endPoint,
   auth,
   dir,
   uploadPostImages.array("images", 4),
-  asyncMiddleware(async (req: Request, res: Response) => {
-    console.log(req.body);
-    console.log(req.files);
-    res.status(201).send("ok");
+  bodyValidate(postSchema),
+  asyncMiddleware(async (req: Request<{}, {}, PostBody>, res: Response) => {
+    const userId = req.userId || "";
+    const files = Array.isArray(req.files) ? req.files : [];
+
+    const post = await prisma.post.create({
+      data: {
+        userId,
+        title: req.body.title,
+        description: req.body.description ?? null,
+        images: {
+          create: files.map((file) => ({
+            userId,
+            filename: file.filename,
+            path: `/uploads/${userId}/${file.filename}`,
+            mimetype: file.mimetype,
+            size: file.size,
+          })),
+        },
+      },
+      include: {
+        images: true,
+      },
+    });
+
+    res.status(201).json(post);
   }),
 );
 
