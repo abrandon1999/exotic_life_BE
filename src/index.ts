@@ -6,6 +6,7 @@ import registerRouter from "./routes/register.js";
 import loginRouter from "./routes/login.js";
 import profileRouter from "./routes/profile.js";
 import authRouter from "./routes/auth.js";
+import postRouter from "./routes/post.js";
 //import uploadRouter from "./routes/upload.js";
 import cors from "cors";
 import "dotenv/config";
@@ -24,6 +25,7 @@ app.use("/api/register", registerRouter);
 app.use("/api/login", loginRouter);
 app.use("/api/auth", authRouter);
 app.use("/api/profile", profileRouter);
+app.use("/api/post", postRouter);
 app.use("/uploads", express.static("uploads"));
 //app.use("/api/upload", uploadRouter);
 app.get("/", (_req: Request, res: Response) => {
