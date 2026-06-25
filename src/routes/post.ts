@@ -45,8 +45,15 @@ const uploadPostImages = multer({
 router.get(
   endPoint,
   asyncMiddleware(async (_req: Request, res: Response) => {
-    const post = await prisma.post.findMany();
-    res.status(200).json(post);
+    const posts = await prisma.post.findMany({
+      include: {
+        images: true,
+      },
+      orderBy: {
+        createdAt: "desc",
+      },
+    });
+    res.status(200).json(posts);
   }),
 );
 router.post(
