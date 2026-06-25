@@ -6,7 +6,7 @@ function asyncMiddleware(handler: any) {
       await handler(req, res);
     } catch (error) {
       const errorMessage = "something went wrong on our end....";
-      console.log(errorMessage);
+      console.log(error);
       res.status(500).send(errorMessage);
     }
   };
