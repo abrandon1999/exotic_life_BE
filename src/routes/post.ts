@@ -48,6 +48,17 @@ router.get(
     const posts = await prisma.post.findMany({
       include: {
         images: true,
+        user: {
+          select: {
+            id: true,
+            name: true,
+            profile: {
+              select: {
+                image: true,
+              },
+            },
+          },
+        },
       },
       orderBy: {
         createdAt: "desc",
