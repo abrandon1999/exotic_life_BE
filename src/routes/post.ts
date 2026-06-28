@@ -64,6 +64,7 @@ router.get(
         createdAt: "desc",
       },
     });
+
     res.status(200).json(posts);
   }),
 );

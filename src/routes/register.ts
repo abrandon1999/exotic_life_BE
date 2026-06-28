@@ -28,12 +28,12 @@ router.post(
     const userFound = await prisma.user.findFirst({
       where: { email: user.email },
     });
-    if (userFound) return res.status(400).send("User already register..."); //FIXME: security issue
+    if (userFound) return res.status(400).send("User already register..."); //FIXME: security issue? TMI, use a generic message
 
     //At this point, the user is not in the system
 
     const hashedPassword = await hashPassword(user.password);
-
+    //Store the User in the database
     const createdUser = await prisma.user.create({
       data: {
         email: user.email,
@@ -41,7 +41,12 @@ router.post(
         password: hashedPassword,
       },
     });
-
+    //Create User Profile
+    await prisma.profile.create({
+      data: {
+        userId: createdUser.id,
+      },
+    });
     //Generate User Token
     const token = generateToken(
       createdUser.id,
